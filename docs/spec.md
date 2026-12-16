@@ -23,10 +23,10 @@ needs to know when the answer is missing or disputed.
 ## 4. Scope (v1)
 - **Sources:** Confluence and Google Drive documents only
 - **Questions:** Confluence-only, Google Drive-only, and Confluence+Drive
-  questions, plus all 20 info-not-found questions (about 130 in total, TBC)
-- **Corpus:** the gold documents for those questions plus a fixed random
-  sample of other Confluence/Drive documents as distractors (about 3,500 to
-  4,500 documents, TBC)
+  questions, plus all 20 info-not-found questions (132 in total)
+- **Corpus:** the 190 gold documents for those questions plus a fixed random
+  sample of other Confluence/Drive documents as distractors (3,797 documents
+  in total)
 
 ## 5. Goals and acceptance criteria
 
