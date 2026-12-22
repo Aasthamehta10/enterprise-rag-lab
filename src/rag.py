@@ -28,8 +28,12 @@ def answer(question, k=6):
     sources = "\n\n".join(f"[{i + 1}]\n{c['text']}" for i, c in enumerate(chunks))
     messages = [
         {"role": "system",
-         "content": "Answer the question using the numbered sources provided. "
-                    "Cite the sources you use, like [1] or [2]."},
+         "content": "Answer the question using ONLY the numbered sources provided. "
+                    "Be complete: if the sources list several items, steps, or conditions, "
+                    "include every one, with the action attached to each. "
+                    "Cite sources only in the plain format [1] or [2], never any other format. "
+                    "If the sources do not contain the answer, reply exactly: "
+                    "NOT FOUND IN SOURCES."},
         {"role": "user", "content": f"Sources:\n{sources}\n\nQuestion: {question}"},
     ]
     resp = _llm.chat.completions.create(model=MODEL, messages=messages, temperature=0)
