@@ -19,3 +19,18 @@
 
 ## D4: Junk filtering, drop documents under 100 characters
 - One such document in the slice, and it is not a gold document
+
+## D5: LLM, openai/gpt-oss-120b via the Groq free tier
+- Used for both answer generation and grading, so all experiments use the same model
+- Free to use and fast to set up. The cost is rate limits, so the evaluation script
+  waits and retries, and saves results after every question
+- Trade-off: the same model grades its own answers and can be lenient. I read a sample
+  of graded answers by hand to check the verdicts.
+- Early models I tried and rejected: safety classifier models (they cannot chat)
+
+## D6: Evaluation design
+- Each question is answered, then graded as correct, partial or incorrect against the
+  gold answer; "not found" questions are graded by whether the system declines to answer
+- Results are saved per question so a run can be stopped and resumed
+- Retrieval is also tracked separately (did the correct document reach the model?),
+  so a failure can be traced to search or to answer writing
